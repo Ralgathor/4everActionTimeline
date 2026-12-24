@@ -164,6 +164,10 @@ in-game pass: syntax check with `luajit -e "assert(loadfile('file.lua'))"`
 (or `luac -p`). Testing seams and the by-eye encoding check: `docs/SPEC.md`,
 Testing Decisions.
 
+CI runs wowlua-ls (`.github/workflows/lint.yml`, configured in
+`.wowluarc.json`). It catches missing, removed or wrong-client API calls; it
+does not notice a missing secret guard, so review those by hand.
+
 ## Versioning and release
 
 - `## Version` in the `.toc` bumps at release preparation only. Changelog

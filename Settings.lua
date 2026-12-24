@@ -46,6 +46,7 @@ local DEFAULTS = {
 }
 Addon.DEFAULTS = DEFAULTS
 
+---@return any
 function Addon:GetSetting(key)
 	local layer = self.playerLayer and self.playerLayer.settings
 	local value = layer and layer[key]

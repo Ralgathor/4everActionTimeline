@@ -37,6 +37,7 @@ local frame, scroll, child, ghost, searchBox, revertButton, layerDropdown, layer
 local sectionFrames, icons = {}, {}
 local entries, classSpells, newForPlayer = {}, {}, {}
 local layerName = "class"
+---@type table<string, table|false>
 local snapshots = {} -- layer -> a copy of its lanes when the window opened (false: none)
 local collapsed = {}
 local filter = ""
@@ -687,7 +688,8 @@ local function Build()
 		layerDropdown:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 10, 6)
 	end
 	revertButton = Button("Revert", 80, function()
-		Addon:SetLayerLanes(layerName, snapshots[layerName] and CopyTable(snapshots[layerName]) or nil)
+		local saved = snapshots[layerName]
+		Addon:SetLayerLanes(layerName, saved and CopyTable(saved) or nil)
 	end)
 	revertButton:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
 	frame:Hide()

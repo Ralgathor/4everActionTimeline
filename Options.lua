@@ -48,7 +48,7 @@ local function Dropdown(key, name, entries, tooltip)
 	local function Entries()
 		local container = Settings.CreateControlTextContainer()
 		for _, entry in ipairs(entries) do
-			container:Add(entry[1], entry[2], entry[3], Settings.ControlType and Settings.ControlType.Radio)
+			container:Add(entry[1], entry[2], entry[3])
 		end
 		return container:GetData()
 	end
