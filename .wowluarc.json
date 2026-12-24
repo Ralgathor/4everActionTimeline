@@ -1,0 +1,7 @@
+{
+  "ignore": ["Libs/", "docs/"],
+  "flavors": ["forever"],
+  "globals": {
+    "write": ["FourEverActionTimeline"]
+  }
+}

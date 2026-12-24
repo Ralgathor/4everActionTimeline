@@ -438,6 +438,7 @@ function Effects:Place(now)
 		elseif progress >= 0 then -- (below 0: staggered, not started yet)
 			local kind = KINDS[effect.kind]
 			local eased = EaseOut(progress)
+			---@diagnostic disable-next-line: redundant-parameter
 			kind.place(effect, effect.texture, progress, eased, now, far)
 			if kind.fade then
 				effect.texture:SetAlpha(1 - eased)

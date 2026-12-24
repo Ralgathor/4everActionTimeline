@@ -260,6 +260,7 @@ local function ApplyRead(lane, castAt)
 		if castAt then
 			Calibration:LearnLinks(lane.id, info, ResolvedIDs())
 		end
+		---@diagnostic disable-next-line: secret-arithmetic
 		SetPhase(lane, "cooling", info.startTime + info.duration, true)
 	elseif learned == "delayed" then
 		SetPhase(lane, "delayed")
